@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Pegada Alimentar - Agro Sustentável</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero fade-in">
+    <div class="hero__content">
+      <p class="eyebrow">Concurso Agrinho</p>
+      <h1>Calculadora de Pegada Alimentar</h1>
+      <p>Descubra como seus hábitos semanais de consumo influenciam o equilíbrio entre produção e consumo sustentável.</p>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#introducao" class="nav-link">Início</a>
+        <a href="#questionario" class="nav-link">Questionário</a>
+        <a href="#resultado" class="nav-link">Resultado</a>
+      </nav>
+    </div>
+    <div class="hero__visual">
+      <div class="leaf"></div>
+      <div class="earth"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro section fade-in" id="introducao">
+      <div class="container">
+        <h2>Equilíbrio entre consumo e produção</h2>
+        <p>Produzir com responsabilidade e consumir com consciência é o caminho para um futuro agro mais forte e sustentável. Esta calculadora de pegada alimentar mostra seu impacto ambiental e indica ações para reduzir desperdícios, valorizar produtores locais e equilibrar a cadeia alimentar.</p>
+      </div>
+    </section>
+
+    <section class="quiz section" id="questionario">
+      <div class="container card">
+        <h2>Responda o questionário</h2>
+        <form id="foodprint-form">
+          <fieldset>
+            <legend>1. Quantas porções de carne vermelha você consome por semana?</legend>
+            <label><input type="radio" name="carne" value="3" required /> 4 ou mais porções</label>
+            <label><input type="radio" name="carne" value="2" /> 2 a 3 porções</label>
+            <label><input type="radio" name="carne" value="1" /> 1 porção</label>
+            <label><input type="radio" name="carne" value="0" /> Quase nada / vegetariano</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Como você lida com o desperdício de alimentos?</legend>
+            <label><input type="radio" name="desperdicio" value="3" required /> Costumo descartar restos com frequência</label>
+            <label><input type="radio" name="desperdicio" value="2" /> Reaproveito algumas partes</label>
+            <label><input type="radio" name="desperdicio" value="1" /> Planejo refeições e evito perdas</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Qual é sua preferência por produtos locais e da estação?</legend>
+            <label><input type="radio" name="local" value="0" required /> Sempre que possível</label>
+            <label><input type="radio" name="local" value="1" /> Às vezes</label>
+            <label><input type="radio" name="local" value="2" /> Raramente</label>
+            <label><input type="radio" name="local" value="3" /> Nunca penso nisso</label>
+          </fieldset>
+
+          <button type="submit" class="btn">Ver meu resultado</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="result section hidden" id="resultado">
+      <div class="container card">
+        <div class="result__header">
+          <h2>Resultado da sua pegada</h2>
+          <p id="result-summary">Sua pegada é ...</p>
+        </div>
+
+        <div class="impact-bars">
+          <div class="impact-bar">
+            <span>Emissão de carbono</span>
+            <div class="bar">
+              <div class="bar__fill" id="bar-carbono" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="impact-bar">
+            <span>Desperdício de alimentos</span>
+            <div class="bar">
+              <div class="bar__fill" id="bar-desperdicio" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="impact-bar">
+            <span>Preferência por local</span>
+            <div class="bar">
+              <div class="bar__fill" id="bar-local" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="recommendations" id="recomendacoes">
+          <h3>Dicas para equilibrar consumo e produção</h3>
+          <ul id="recommendation-list"></ul>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="reset-btn">Refazer questionário</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Agro forte e futuro sustentável: sua alimentação pode transformar o equilíbrio entre consumo e produção.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
